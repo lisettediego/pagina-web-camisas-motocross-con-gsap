@@ -1,0 +1,7 @@
+# salida del build (se genera con tools/build.py)
+site/
+dmx-standalone.html
+_t.html
+.env
+node_modules/
+__pycache__/
