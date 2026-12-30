@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DMX Blanc en 360°</title>
+<meta name="claude:search" content="Visor 3D interactivo de un piloto de motocross con el uniforme DMX Blanc de pie sobre una moto roja. Se desliza el dedo o el ratón para girar el modelo de forma continua, 360 grados, con inercia, zoom y botones de frente, costado y espalda. Estudio gris claro con el logo DMX gigante detrás.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600&family=Exo+2:ital,wght@1,900&display=swap">
+<style>
+:root{color-scheme:light;--ink:#0b0c0e;--red:#d8101b;--floor:#c6c9cd}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:radial-gradient(ellipse 75% 60% at 50% 42%,#e9ebed 0,#d3d6d9 62%,#b9bdc2 100%);color:var(--ink);font:500 16px/1.4 Barlow,system-ui,sans-serif}
+#mark{position:fixed;inset:0;display:grid;place-items:center;font:italic 900 min(46vw,72vh)/.8 'Exo 2','Arial Black',sans-serif;letter-spacing:-.05em;color:#fff;opacity:.62;padding-bottom:16vh;user-select:none;-webkit-user-select:none;pointer-events:none}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline:none}
+#gl.on{cursor:grabbing}
+#gl:focus-visible{box-shadow:inset 0 0 0 3px var(--red)}
+header{position:fixed;left:20px;top:18px;pointer-events:none}
+h1{margin:0;font:italic 900 32px/1 'Exo 2','Arial Black',sans-serif;letter-spacing:-.03em}
+header p{margin:4px 0 0;font-size:15px}
+#bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(520px,calc(100% - 32px));text-align:center}
+#hint{margin:0 0 8px;font-weight:600;transition:opacity .5s}
+#dial{display:block;width:100%;height:44px;touch-action:none;cursor:ew-resize}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+button{min-height:44px;padding:0 4px;border:0;border-radius:4px;background:#ffffffb8;color:var(--ink);font:600 15px Barlow,system-ui,sans-serif;cursor:pointer}
+button:hover{background:#fff}
+button[aria-pressed=true]{background:var(--ink);color:#fff}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+#load{position:fixed;inset:0;display:grid;place-items:center;font-weight:600;background:#d3d6d9;transition:opacity .6s}
+#load.off{opacity:0;pointer-events:none}
+@media(max-height:480px){#hint{display:none}#bar{width:min(380px,50%);left:auto;right:16px;transform:none}}
+</style>
+</head>
+<body>
+<div id="mark" aria-hidden="true">DMX</div>
+<canvas id="gl" tabindex="0" role="img" aria-label="Modelo 3D de un piloto con uniforme DMX Blanc sobre una moto roja. Desliza o usa las flechas para girarlo."></canvas>
+<header><h1>DMX</h1><p>Uniforme Blanc</p></header>
+<div id="bar">
+  <p id="hint">Desliza para girar</p>
+  <canvas id="dial" aria-hidden="true"></canvas>
+  <nav aria-label="Vistas">
+    <button id="v0" data-a="0">Frente</button><button id="v45" data-a="42">Diagonal</button><button id="v90" data-a="90">Costado</button><button id="v180" data-a="180">Espalda</button>
+  </nav>
+</div>
+<div id="load">Armando el modelo…</div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="modelo.js"></script>
+<script src="visor.js"></script>
+</body>
+</html>

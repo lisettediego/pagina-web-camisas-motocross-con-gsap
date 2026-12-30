@@ -13,9 +13,13 @@ Tienda web de la marca de ropa de motocross **DMX**, con dos uniformes: **Noir**
   - Carrito con lista de piezas, total y pedido por WhatsApp.
   - Botón para añadir el kit completo con talla.
   - Título y descripción para compartir el link.
+- `jinete-360/`: visor 3D del piloto Blanc sobre la moto. Se desliza para girar 360° sin tope; no necesita construirse.
+  - `index.html`: página y estilos.
+  - `modelo.js`: geometría y gráficos de la tela.
+  - `visor.js`: luz, cámara y gestos.
 - `tools/build.py`: arma la página final a partir de `dmx.html`.
 
-Cada carpeta tiene `dmx.html` (el código de la página) e `img/` (fotos de las camisas, pantalones y jinetes).
+`original/` y `copia-mejorada/` tienen `dmx.html` (el código de la página) e `img/` (fotos de las camisas, pantalones y jinetes).
 
 ## Precios
 
